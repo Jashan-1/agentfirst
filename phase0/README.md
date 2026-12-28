@@ -40,9 +40,9 @@ Open http://127.0.0.1:8765.
 | `NEEDSME_URL` | hook | `http://127.0.0.1:8765` |
 | `NEEDSME_TIMEOUT` | both | `540` seconds |
 
-## Install the hook in a test repo
+## Install the hook in this repo
 
-Install the hook only in a scratch repository, never globally. Put this in that repo's `.claude/settings.json`, with `/path/to` changed to this repo's location:
+The hook is installed in this repo only, never globally. It lives in `.claude/settings.local.json`, which is gitignored because it holds paths for one machine. Once it is installed, every commit and push in this repo needs approval in the panel, and none can go through while the service is stopped. To install it on another machine, create that file with `/path/to` changed to the repo's location:
 
 ```json
 {
@@ -69,7 +69,7 @@ Install the hook only in a scratch repository, never globally. Put this in that 
 
 ## Try it with Claude Code
 
-1. Start the service. In the test repo, run `claude`, accept the trust prompt, and check `/hooks` for the PreToolUse Bash hook.
+1. Start the service. In this repo, start a new `claude` session and check `/hooks` for the PreToolUse Bash hook.
 2. **Approve:** ask Claude to commit a file, then click Approve. Run `git log -1 --format='%an <%ae> | %cn <%ce>'` to check that both identities show the service's author.
 3. **Deny:** ask for another commit and click Deny.
 4. **Service down:** stop the service and ask for a commit. It is denied at once.
@@ -83,4 +83,4 @@ Install the hook only in a scratch repository, never globally. Put this in that 
 - The command match is deliberately broad, so a command such as `git log --grep commit` is also held.
 - In auto mode, Claude Code can deny a call whose input a hook changed, so an approved command may still be refused.
 - Commands started with the Monitor tool can be denied, but an approval doesn't set the author on them.
-- An agent can still edit `.claude/settings.json`, or run `git config core.hooksPath` as a separate command. The git hook planned for phase 2 is meant to catch that.
+- An agent can still edit `.claude/settings.local.json`, or run `git config core.hooksPath` as a separate command. The git hook planned for phase 2 is meant to catch that.

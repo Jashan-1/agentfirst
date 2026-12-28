@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude Code local settings (the needsme hook uses machine-specific paths)
+.claude/settings.local.json
